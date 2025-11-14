@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>E-Commerce Portal</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+    nav { background-color: #333; padding: 10px; }
+    nav ul { list-style: none; display: flex; justify-content: center; margin: 0; padding: 0; }
+    nav ul li { margin: 0 15px; }
+    nav ul li a { color: white; text-decoration: none; font-weight: bold; }
+    section { padding: 20px; }
+    .form-group { margin-bottom: 15px; }
+    input[type="text"], input[type="email"], input[type="password"] {
+      width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;
+    }
+    .card { border: 1px solid #ddd; padding: 15px; margin: 10px 0; border-radius: 5px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 10px; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    button { padding: 10px 15px; border: none; background-color: #28a745; color: white; border-radius: 5px; cursor: pointer; }
+    img.responsive { max-width: 100%; height: auto; border-radius: 10px; margin-bottom: 20px; }
+  </style>
+  <script>
+    function validateForm(id) {
+      const form = document.getElementById(id);
+      const email = form.email.value;
+      const password = form.password.value;
+      const emailValid = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);
+      const passwordValid = password.length >= 8;
+      if (!emailValid || !passwordValid) {
+        alert("Invalid email or password (min 8 characters).");
+        return false;
+      }
+      return true;
+    }
+
+    function showTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Navigation Menu -->
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#products">Product Items</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+      <li><a href="#about">About Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- Homepage Image -->
+  <section id="home">
+    <h2>Welcome to Our E-Commerce Portal</h2>
+    <p>Shop the latest products with ease and confidence.</p>
+    <img src="https://copilot.microsoft.com/th/id/BCO.531f5bb8-443d-4426-a2a5-9a1bbafa2e87.png" alt="E-Commerce Portal Layout" class="responsive" />
+  </section>
+
+  <!-- Registration Form -->
+  <section>
+    <h3>User Registration</h3>
+    <form id="registerForm" onsubmit="return validateForm('registerForm')">
+      <div class="form-group"><input type="text" name="name" placeholder="Full Name" required /></div>
+      <div class="form-group"><input type="email" name="email" placeholder="Email" required /></div>
+      <div class="form-group"><input type="password" name="password" placeholder="Password" required /></div>
+      <div class="form-group"><input type="password" name="confirm" placeholder="Confirm Password" required /></div>
+      <div class="form-group"><input type="text" name="mobile" placeholder="Mobile Number" required /></div>
+      <button type="submit">Register</button>
+    </form>
+  </section>
+
+  <!-- Login Form -->
+  <section>
+    <h3>User Login</h3>
+    <form id="loginForm" onsubmit="return validateForm('loginForm')">
+      <div class="form-group"><input type="email" name="email" placeholder="Email" required /></div>
+      <div class="form-group"><input type="password" name="password" placeholder="Password" required /></div>
+      <button type="submit">Login</button>
+    </form>
+  </section>
+
+  <!-- Dashboard Tabs -->
+  <section>
+    <h3>Explore Your Dashboard</h3>
+    <div class="tabs">
+      <button onclick="showTab('orders')">Orders</button>
+      <button onclick="showTab('wishlist')">Wishlist</button>
+      <button onclick="showTab('reviews')">Reviews</button>
+      <button onclick="showTab('support')">Customer Care</button>
+      <button onclick="showTab('reporting')">Reporting</button>
+    </div>
+
+    <div id="orders" class="tab-content active">
+      <h4>Your Orders</h4>
+      <div class="card">Order #12345 - Delivered</div>
+      <div class="card">Order #12346 - In Transit</div>
+    </div>
+
+    <div id="wishlist" class="tab-content">
+      <h4>Your Wishlist</h4>
+      <div class="grid">
+        <div class="card">📱 iPhone 15 Pro</div>
+        <div class="card">🎧 Bose Headphones</div>
+      </div>
+    </div>
+
+    <div id="reviews" class="tab-content">
+      <h4>Your Reviews</h4>
+      <div class="card">⭐⭐⭐⭐⭐ - "Amazing product!"</div>
+      <div class="card">⭐⭐⭐ - "Good, but could be better."</div>
+    </div>
+
+    <div id="support" class="tab-content">
+      <h4>Customer Care</h4>
+      <div class="card">Live Chat: Available 24/7</div>
+      <div class="card">Email Support: support@example.com</div>
+    </div>
+
+    <div id="reporting" class="tab-content">
+      <h4>Reporting Dashboard</h4>
+      <div class="card">🗂 Total Orders: 25</div>
+      <div class="card">📊 Wishlist Items: 8</div>
+    </div>
+  </section>
+
+  <!-- Contact Us -->
+  <section id="contact">
+    <h3>Contact Us</h3>
+    <p>Email: contact@example.com | Phone: +91-9876543210</p>
+  </section>
+
+  <!-- About Us -->
+  <section id="about">
+    <h3>About Us</h3>
+    <p>We are a leading e-commerce platform offering top-quality products and customer service.</p>
+  </section>
+
+</body>
+</html>
